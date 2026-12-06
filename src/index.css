@@ -10,22 +10,24 @@
   html {
     scroll-behavior: smooth;
     font-family: var(--font-sans);
-    background-color: #FAF9F6;
-    color: #141413;
+    background-color: #090B10;
+    color: #F3F4F6;
   }
 }
 
-/* Subtle architectural dot grid */
-.bg-arch-grid {
-  background-image: radial-gradient(#DCD8CF 1px, transparent 1px);
-  background-size: 24px 24px;
+/* Systematic engineering blueprint grid */
+.bg-code-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 36px 36px;
 }
 
-/* Lag-free GPU-accelerated reveal animations */
+/* GPU-accelerated entrance animations */
 @keyframes fadeSlideUp {
   from {
     opacity: 0;
-    transform: translate3d(0, 14px, 0);
+    transform: translate3d(0, 16px, 0);
   }
   to {
     opacity: 1;
@@ -34,7 +36,7 @@
 }
 
 .animate-fade-up {
-  animation: fadeSlideUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: fadeSlideUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .animate-delay-100 {
@@ -49,10 +51,10 @@
   animation-delay: 240ms;
 }
 
-/* Scroll reveal helper */
+/* Scroll reveal */
 .reveal {
   opacity: 0;
-  transform: translate3d(0, 16px, 0);
+  transform: translate3d(0, 18px, 0);
   transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
     transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -62,7 +64,45 @@
   transform: translate3d(0, 0, 0);
 }
 
-/* Print styles for Resume */
+/* Pure CSS 3D Rotating Cube for Hero Showcase (Zero JS lag) */
+.scene-3d {
+  perspective: 900px;
+}
+
+@keyframes spin3dSlow {
+  0% {
+    transform: rotateX(-16deg) rotateY(0deg);
+  }
+  100% {
+    transform: rotateX(-16deg) rotateY(360deg);
+  }
+}
+
+.cube-3d {
+  transform-style: preserve-3d;
+  animation: spin3dSlow 22s linear infinite;
+}
+
+.scene-3d:hover .cube-3d {
+  animation-play-state: paused;
+}
+
+/* Veena string vibration animation */
+@keyframes stringPluck {
+  0% { transform: translateY(0); }
+  15% { transform: translateY(-3px); }
+  30% { transform: translateY(3px); }
+  45% { transform: translateY(-2px); }
+  60% { transform: translateY(2px); }
+  75% { transform: translateY(-1px); }
+  100% { transform: translateY(0); }
+}
+
+.animate-string-pluck {
+  animation: stringPluck 0.55s ease-out;
+}
+
+/* Print styles for Resume so it prints crisp white */
 @media print {
   body {
     background: #ffffff !important;
@@ -74,6 +114,8 @@
     display: none !important;
   }
   .print-sheet {
+    background: #ffffff !important;
+    color: #141413 !important;
     box-shadow: none !important;
     border: none !important;
     padding: 0 !important;

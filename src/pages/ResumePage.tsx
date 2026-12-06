@@ -40,15 +40,15 @@ export const ResumePage: React.FC = () => {
   };
 
   return (
-    <div className="bg-arch-grid min-h-[85vh] py-12">
+    <div className="bg-code-grid min-h-[85vh] py-12">
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
         {/* Top Action Bar */}
-        <div className="no-print mb-6 flex flex-col justify-between gap-4 rounded-2xl border border-[#E5E2DC] bg-white p-4 sm:flex-row sm:items-center">
+        <div className="no-print mb-6 flex flex-col justify-between gap-4 rounded-2xl border border-[#1F2737] bg-[#11151E] p-4 sm:flex-row sm:items-center">
           <div>
-            <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#1D4ED8]">
-              Curriculum Vitae
+            <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#10B981]">
+              // Curriculum Vitae
             </p>
-            <h1 className="text-lg font-bold text-[#141413]">
+            <h1 className="text-lg font-bold text-[#F3F4F6]">
               {PERSONAL_INFO.fullName} — Resume
             </h1>
           </div>
@@ -57,7 +57,7 @@ export const ResumePage: React.FC = () => {
             <button
               type="button"
               onClick={handleDownloadPdf}
-              className="inline-flex items-center gap-2 rounded-xl bg-[#141413] px-4 py-2.5 text-xs font-semibold text-[#FAF9F6] transition-all hover:bg-[#1D4ED8]"
+              className="inline-flex items-center gap-2 rounded-xl bg-[#10B981] px-4 py-2.5 text-xs font-bold text-[#04140E] transition-all hover:bg-[#34D399]"
             >
               <Download className="h-4 w-4" />
               <span>Download PDF</span>
@@ -66,7 +66,7 @@ export const ResumePage: React.FC = () => {
             <button
               type="button"
               onClick={() => window.print()}
-              className="inline-flex items-center gap-2 rounded-xl border border-[#D8D4CC] bg-[#FAF9F6] px-4 py-2.5 text-xs font-semibold text-[#141413] transition-colors hover:border-[#141413] hover:bg-white"
+              className="inline-flex items-center gap-2 rounded-xl border border-[#1F2737] bg-[#090B10] px-4 py-2.5 text-xs font-semibold text-[#F3F4F6] transition-colors hover:border-[#10B981] hover:text-[#10B981]"
             >
               <Printer className="h-4 w-4" />
               <span>Print / Save as PDF</span>
@@ -75,14 +75,14 @@ export const ResumePage: React.FC = () => {
         </div>
 
         {pdfNotice && (
-          <div className="no-print mb-6 flex items-start gap-2.5 rounded-xl border border-[#B45309]/30 bg-[#FEF3C7]/60 px-4 py-3 text-xs text-[#78350F]">
-            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#B45309]" />
+          <div className="no-print mb-6 flex items-start gap-2.5 rounded-xl border border-[#F59E0B]/40 bg-[#F59E0B]/10 px-4 py-3 text-xs text-[#FDE68A]">
+            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#F59E0B]" />
             <span>{pdfNotice}</span>
           </div>
         )}
 
-        {/* Printable Resume Sheet */}
-        <article className="print-sheet animate-fade-up rounded-2xl border border-[#E5E2DC] bg-white p-8 shadow-sm sm:p-12">
+        {/* Crisp High-Contrast Printable Resume Sheet */}
+        <article className="print-sheet animate-fade-up rounded-2xl border border-[#1F2737] bg-white p-8 text-[#141413] shadow-2xl sm:p-12">
           {/* Resume Header */}
           <header className="border-b-2 border-[#141413] pb-6">
             <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
@@ -90,7 +90,7 @@ export const ResumePage: React.FC = () => {
                 <h2 className="text-3xl font-extrabold tracking-tight text-[#141413]">
                   {PERSONAL_INFO.fullName}
                 </h2>
-                <p className="mt-1 text-sm font-semibold text-[#1D4ED8]">
+                <p className="mt-1 text-sm font-semibold text-[#059669]">
                   B.Tech in Computer Science &amp; Business Systems (CSBS) &bull;
                   CodeByte Technical Member
                 </p>
@@ -105,14 +105,14 @@ export const ResumePage: React.FC = () => {
                 href={`tel:${PERSONAL_INFO.phone}`}
                 className="inline-flex items-center gap-1.5 hover:text-[#141413]"
               >
-                <Phone className="h-3.5 w-3.5 text-[#1D4ED8]" />
+                <Phone className="h-3.5 w-3.5 text-[#059669]" />
                 <span>{PERSONAL_INFO.phoneFormatted}</span>
               </a>
               <a
                 href={`mailto:${PERSONAL_INFO.email}`}
                 className="inline-flex items-center gap-1.5 hover:text-[#141413]"
               >
-                <Mail className="h-3.5 w-3.5 text-[#1D4ED8]" />
+                <Mail className="h-3.5 w-3.5 text-[#059669]" />
                 <span>{PERSONAL_INFO.email}</span>
               </a>
               <a
@@ -126,20 +126,20 @@ export const ResumePage: React.FC = () => {
                 <ExternalLink className="h-3 w-3 opacity-50" />
               </a>
               <span className="inline-flex items-center gap-1.5">
-                <MapPin className="h-3.5 w-3.5 text-[#1D4ED8]" />
+                <MapPin className="h-3.5 w-3.5 text-[#059669]" />
                 <span>{PERSONAL_INFO.location}</span>
               </span>
             </div>
           </header>
 
-          {/* Objective / Profile Summary */}
+          {/* Profile Summary */}
           <section className="mt-6">
             <h3 className="font-mono text-xs font-bold uppercase tracking-widest text-[#141413]">
               Profile Summary
             </h3>
-            <p className="mt-2 text-sm leading-relaxed text-[#5A5A56]">
+            <p className="mt-2 text-sm leading-relaxed text-[#4B5563]">
               Dedicated Computer Science &amp; Business Systems (CSBS)
-              undergraduate at TKIET Warananagar with a solid foundation in C
+              undergraduate at TKIET Warananagar with a strong foundation in C
               programming, GitHub version control, and modern AI-assisted
               development workflows. Selected Technical Member of the CodeByte
               Coding Club and active participant in IEDC innovation challenges,
@@ -149,7 +149,7 @@ export const ResumePage: React.FC = () => {
           </section>
 
           {/* Education */}
-          <section className="mt-7 border-t border-[#E5E2DC] pt-6">
+          <section className="mt-7 border-t border-[#E5E7EB] pt-6">
             <h3 className="font-mono text-xs font-bold uppercase tracking-widest text-[#141413]">
               Education
             </h3>
@@ -158,15 +158,15 @@ export const ResumePage: React.FC = () => {
                 <h4 className="text-base font-bold text-[#141413]">
                   B.Tech — Computer Science &amp; Business Systems (CSBS)
                 </h4>
-                <p className="text-sm text-[#5A5A56]">
+                <p className="text-sm text-[#4B5563]">
                   {PERSONAL_INFO.college}
                 </p>
               </div>
-              <span className="font-mono text-xs font-semibold text-[#1D4ED8]">
+              <span className="font-mono text-xs font-semibold text-[#059669]">
                 Pursuing
               </span>
             </div>
-            <p className="mt-1.5 text-xs text-[#5A5A56]">
+            <p className="mt-1.5 text-xs text-[#4B5563]">
               Curriculum designed in partnership with TCS (Tata Consultancy
               Services), integrating core computer science with business systems
               and analytical problem-solving.
@@ -174,13 +174,13 @@ export const ResumePage: React.FC = () => {
           </section>
 
           {/* Technical & Creative Skills */}
-          <section className="mt-7 border-t border-[#E5E2DC] pt-6">
+          <section className="mt-7 border-t border-[#E5E7EB] pt-6">
             <h3 className="font-mono text-xs font-bold uppercase tracking-widest text-[#141413]">
               Technical &amp; Creative Skills
             </h3>
             <div className="mt-3 grid grid-cols-1 gap-3 text-sm sm:grid-cols-2">
-              <div className="rounded-xl border border-[#E5E2DC] bg-[#FAF9F6] p-3.5">
-                <p className="font-mono text-[11px] font-semibold uppercase text-[#1D4ED8]">
+              <div className="rounded-xl border border-[#E5E7EB] bg-[#F9FAFB] p-3.5">
+                <p className="font-mono text-[11px] font-semibold uppercase text-[#059669]">
                   Programming &amp; Dev Tools
                 </p>
                 <p className="mt-1 font-medium text-[#141413]">
@@ -188,8 +188,8 @@ export const ResumePage: React.FC = () => {
                 </p>
               </div>
 
-              <div className="rounded-xl border border-[#E5E2DC] bg-[#FAF9F6] p-3.5">
-                <p className="font-mono text-[11px] font-semibold uppercase text-[#1D4ED8]">
+              <div className="rounded-xl border border-[#E5E7EB] bg-[#F9FAFB] p-3.5">
+                <p className="font-mono text-[11px] font-semibold uppercase text-[#2563EB]">
                   AI-Assisted / Vibe Coding
                 </p>
                 <p className="mt-1 font-medium text-[#141413]">
@@ -198,8 +198,8 @@ export const ResumePage: React.FC = () => {
                 </p>
               </div>
 
-              <div className="rounded-xl border border-[#E5E2DC] bg-[#FAF9F6] p-3.5">
-                <p className="font-mono text-[11px] font-semibold uppercase text-[#1D4ED8]">
+              <div className="rounded-xl border border-[#E5E7EB] bg-[#F9FAFB] p-3.5">
+                <p className="font-mono text-[11px] font-semibold uppercase text-[#059669]">
                   Media &amp; Visual Editing
                 </p>
                 <p className="mt-1 font-medium text-[#141413]">
@@ -207,7 +207,7 @@ export const ResumePage: React.FC = () => {
                 </p>
               </div>
 
-              <div className="rounded-xl border border-[#E5E2DC] bg-[#FAF9F6] p-3.5">
+              <div className="rounded-xl border border-[#E5E7EB] bg-[#F9FAFB] p-3.5">
                 <p className="font-mono text-[11px] font-semibold uppercase text-[#B45309]">
                   Classical Arts
                 </p>
@@ -219,7 +219,7 @@ export const ResumePage: React.FC = () => {
           </section>
 
           {/* Leadership, Events & Achievements */}
-          <section className="mt-7 border-t border-[#E5E2DC] pt-6">
+          <section className="mt-7 border-t border-[#E5E7EB] pt-6">
             <h3 className="font-mono text-xs font-bold uppercase tracking-widest text-[#141413]">
               Leadership, Events &amp; Certifications
             </h3>
@@ -229,11 +229,11 @@ export const ResumePage: React.FC = () => {
                   <div className="flex flex-col justify-between gap-1 sm:flex-row sm:items-baseline">
                     <h4 className="text-sm font-bold text-[#141413]">
                       {ach.title}{' '}
-                      <span className="font-normal text-[#5A5A56]">
+                      <span className="font-normal text-[#4B5563]">
                         — {ach.organization}
                       </span>
                     </h4>
-                    <span className="font-mono text-[11px] text-[#5A5A56]">
+                    <span className="font-mono text-[11px] text-[#4B5563]">
                       {ach.period}
                     </span>
                   </div>
@@ -241,9 +241,9 @@ export const ResumePage: React.FC = () => {
                     {ach.highlights.slice(0, 2).map((h, i) => (
                       <li
                         key={i}
-                        className="flex items-start gap-2 text-xs text-[#5A5A56]"
+                        className="flex items-start gap-2 text-xs text-[#4B5563]"
                       >
-                        <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#15803D]" />
+                        <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#059669]" />
                         <span>{h}</span>
                       </li>
                     ))}

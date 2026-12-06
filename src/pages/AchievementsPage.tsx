@@ -2,84 +2,97 @@ import React from 'react';
 import { Award, CheckCircle2, FolderOpen } from 'lucide-react';
 import { ACHIEVEMENTS } from '../data/portfolioData';
 import { CertificateGallery } from '../components/CertificateGallery';
+import { Tilt3DCard } from '../components/Tilt3DCard';
+import { InteractiveVeena } from '../components/InteractiveVeena';
 
 export const AchievementsPage: React.FC = () => {
   return (
-    <div className="bg-arch-grid min-h-[80vh]">
+    <div className="bg-code-grid min-h-[80vh]">
       <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="animate-fade-up max-w-3xl">
-          <p className="font-mono text-xs font-semibold uppercase tracking-wider text-[#B45309]">
-            Milestones &amp; Credentials
+          <p className="font-mono text-xs font-semibold uppercase tracking-wider text-[#F59E0B]">
+            // Milestones &amp; Credentials
           </p>
-          <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-[#141413] sm:text-4xl">
+          <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-[#F3F4F6] sm:text-4xl">
             Achievements &amp;{' '}
-            <span className="font-serif font-normal italic text-[#1D4ED8]">
+            <span className="font-serif font-normal italic text-[#F59E0B]">
               Certificate Gallery
             </span>
           </h1>
-          <p className="mt-3 text-base leading-relaxed text-[#5A5A56]">
+          <p className="mt-3 text-base leading-relaxed text-[#94A3B8]">
             Technical club leadership at TKIET, innovation challenges under IEDC
             &amp; IIT Bombay E-Cell, and formal Praveshika certifications in
             Shastriya Sangit.
           </p>
         </div>
 
-        {/* Achievements Timeline Grid */}
+        {/* Achievements 3D Grid */}
         <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
           {ACHIEVEMENTS.map((item) => (
-            <article
+            <Tilt3DCard
               key={item.id}
-              className="rounded-2xl border border-[#E5E2DC] bg-white p-6 transition-all duration-300 hover:-translate-y-0.5 hover:border-[#1D4ED8]/40 hover:shadow-md"
+              maxTilt={7}
+              glowColor={
+                item.category === 'Classical Arts'
+                  ? 'rgba(245, 158, 11, 0.14)'
+                  : 'rgba(16, 185, 129, 0.14)'
+              }
+              className="rounded-2xl border border-[#1F2737] bg-[#11151E] p-6"
             >
               <div className="flex items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EFF6FF] px-3 py-1 font-mono text-[11px] font-semibold text-[#1D4ED8]">
-                  <Award className="h-3.5 w-3.5" />
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#1F2737] bg-[#090B10] px-3 py-1 font-mono text-[11px] font-semibold text-[#10B981]">
+                  <Award className="h-3.5 w-3.5 text-[#F59E0B]" />
                   {item.category}
                 </span>
-                <span className="font-mono text-xs text-[#5A5A56]">
+                <span className="font-mono text-xs text-[#64748B]">
                   {item.period}
                 </span>
               </div>
 
-              <h2 className="mt-4 text-xl font-bold text-[#141413]">
+              <h2 className="mt-4 text-xl font-bold text-[#F3F4F6]">
                 {item.title}
               </h2>
-              <p className="mt-0.5 text-xs font-semibold uppercase tracking-wide text-[#5A5A56]">
+              <p className="mt-0.5 font-mono text-xs font-semibold uppercase tracking-wide text-[#94A3B8]">
                 {item.organization}
               </p>
-              <p className="mt-3 text-sm leading-relaxed text-[#5A5A56]">
+              <p className="mt-3 text-sm leading-relaxed text-[#94A3B8]">
                 {item.summary}
               </p>
 
-              <ul className="mt-4 space-y-2 border-t border-[#E5E2DC] pt-4">
+              <ul className="mt-4 space-y-2 border-t border-[#1F2737] pt-4">
                 {item.highlights.map((point, idx) => (
                   <li
                     key={idx}
-                    className="flex items-start gap-2 text-xs leading-relaxed text-[#141413]/85"
+                    className="flex items-start gap-2 text-xs leading-relaxed text-[#CBD5E1]"
                   >
-                    <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#15803D]" />
+                    <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#10B981]" />
                     <span>{point}</span>
                   </li>
                 ))}
               </ul>
-            </article>
+            </Tilt3DCard>
           ))}
         </div>
 
+        {/* Interactive Veena Showcase */}
+        <div className="mt-12">
+          <InteractiveVeena />
+        </div>
+
         {/* Certificate Showcase Section */}
-        <div className="mt-16">
-          <div className="mb-8 flex flex-col justify-between gap-4 border-b border-[#E5E2DC] pb-5 sm:flex-row sm:items-end">
+        <div className="mt-14">
+          <div className="mb-8 flex flex-col justify-between gap-4 border-b border-[#1F2737] pb-5 sm:flex-row sm:items-end">
             <div>
-              <p className="font-mono text-xs font-semibold uppercase tracking-wider text-[#1D4ED8]">
-                Official Documentation
+              <p className="font-mono text-xs font-semibold uppercase tracking-wider text-[#10B981]">
+                // Official Documentation
               </p>
-              <h2 className="mt-1 text-2xl font-bold tracking-tight text-[#141413] sm:text-3xl">
+              <h2 className="mt-1 text-2xl font-bold tracking-tight text-[#F3F4F6] sm:text-3xl">
                 Certificates Showcase
               </h2>
             </div>
-            <div className="inline-flex items-center gap-2 rounded-lg border border-[#E5E2DC] bg-white px-3.5 py-2 font-mono text-xs text-[#5A5A56]">
-              <FolderOpen className="h-4 w-4 text-[#1D4ED8]" />
+            <div className="inline-flex items-center gap-2 rounded-lg border border-[#1F2737] bg-[#11151E] px-3.5 py-2 font-mono text-xs text-[#94A3B8]">
+              <FolderOpen className="h-4 w-4 text-[#F59E0B]" />
               <span>public/certificates/*.jpg</span>
             </div>
           </div>
