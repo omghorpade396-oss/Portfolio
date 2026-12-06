@@ -15,7 +15,7 @@ const STRINGS: SwaraString[] = [
   { id: 're', swara: 'Re', freq: 293.66, y: 88, color: '#EA580C', label: 'Rishabha (293.7 Hz)' },
   { id: 'ga', swara: 'Ga', freq: 329.63, y: 98, color: '#059669', label: 'Gandhara (329.6 Hz)' },
   { id: 'ma', swara: 'Ma', freq: 349.23, y: 108, color: '#2563EB', label: 'Madhyama (349.2 Hz)' },
-  { id: 'pa', swara: 'Pa', freq: 392.0, y: 118, color: '#B45309', label: 'Panchama (392.0 Hz)' },
+  { id: 'pa', swara: 'Pa', freq: 392.0, y: 118, color: '#F59E0B', label: 'Panchama (392.0 Hz)' },
 ];
 
 export const InteractiveVeena: React.FC = () => {
@@ -67,7 +67,7 @@ export const InteractiveVeena: React.FC = () => {
           layer === 0
             ? activeColorRef.current
             : layer === 1
-            ? 'rgba(5, 150, 105, 0.45)'
+            ? 'rgba(16, 185, 129, 0.45)'
             : 'rgba(37, 99, 235, 0.35)';
         ctx.lineWidth = layer === 0 ? 2.4 : 1.4;
         ctx.stroke();
@@ -134,27 +134,27 @@ export const InteractiveVeena: React.FC = () => {
   };
 
   return (
-    <div className="relative overflow-hidden rounded-2xl border border-[#E2E8F0] bg-gradient-to-br from-[#FFFBEB] via-white to-[#EFF6FF]/60 p-6 shadow-sm sm:p-8">
+    <div className="relative overflow-hidden rounded-2xl border border-[#E2E8F0] bg-gradient-to-br from-[#FFFBEB] via-white to-[#EFF6FF]/60 p-6 shadow-sm transition-colors duration-300 dark:border-[#1F2737] dark:from-[#0D1119] dark:via-[#0D1119] dark:to-[#11151E] sm:p-8">
       {/* Header Row */}
-      <div className="flex flex-col justify-between gap-4 border-b border-[#E2E8F0] pb-5 sm:flex-row sm:items-center">
+      <div className="flex flex-col justify-between gap-4 border-b border-[#E2E8F0] pb-5 dark:border-[#1F2737] sm:flex-row sm:items-center">
         <div>
-          <div className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-[#B45309]">
+          <div className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-[#B45309] dark:text-[#F59E0B]">
             <Music className="h-3.5 w-3.5" />
             <span>Shastriya Sangit &bull; Praveshika (3 Exams)</span>
           </div>
-          <h3 className="mt-1.5 text-xl font-bold text-[#0F172A] sm:text-2xl">
+          <h3 className="mt-1.5 text-xl font-bold text-[#0F172A] dark:text-[#F3F4F6] sm:text-2xl">
             Interactive Veena &amp;{' '}
-            <span className="font-serif font-normal italic text-[#D97706]">
+            <span className="font-serif font-normal italic text-[#D97706] dark:text-[#F59E0B]">
               Harmonic Fluidity
             </span>
           </h3>
-          <p className="mt-1 text-xs text-[#475569]">
+          <p className="mt-1 text-xs text-[#475569] dark:text-[#94A3B8]">
             Hover or click any string below to pluck the Swara and excite the live harmonic wave.
           </p>
         </div>
 
         <div className="flex items-center gap-3">
-          <div className="rounded-lg border border-[#FDE68A] bg-[#FEF3C7]/70 px-3 py-1.5 font-mono text-xs font-semibold text-[#B45309]">
+          <div className="rounded-lg border border-[#FDE68A] bg-[#FEF3C7]/70 px-3 py-1.5 font-mono text-xs font-semibold text-[#B45309] dark:border-[#1F2737] dark:bg-[#090B10] dark:text-[#F59E0B]">
             {activeSwara.label}
           </div>
           <button
@@ -162,8 +162,8 @@ export const InteractiveVeena: React.FC = () => {
             onClick={() => setSoundEnabled((prev) => !prev)}
             className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 font-mono text-xs font-medium transition-colors ${
               soundEnabled
-                ? 'border-[#059669]/40 bg-[#ECFDF5] text-[#059669]'
-                : 'border-[#CBD5E1] bg-white text-[#475569] hover:text-[#0F172A]'
+                ? 'border-[#059669]/40 bg-[#ECFDF5] text-[#059669] dark:border-[#10B981]/50 dark:bg-[#10B981]/15 dark:text-[#10B981]'
+                : 'border-[#CBD5E1] bg-white text-[#475569] hover:text-[#0F172A] dark:border-[#1F2737] dark:bg-[#090B10] dark:text-[#94A3B8] dark:hover:text-white'
             }`}
             aria-label="Toggle synthesized Veena sound"
           >
@@ -182,29 +182,23 @@ export const InteractiveVeena: React.FC = () => {
           aria-label="Interactive Saraswati Veena with 5 playable Swara strings"
         >
           <defs>
-            <radialGradient id="kudamGradLight" cx="45%" cy="40%" r="60%">
+            <radialGradient id="kudamGradDual" cx="45%" cy="40%" r="60%">
               <stop offset="0%" stopColor="#F59E0B" />
               <stop offset="65%" stopColor="#B45309" />
               <stop offset="100%" stopColor="#78350F" />
             </radialGradient>
-            <linearGradient id="dandiGradLight" x1="0%" y1="0%" x2="100%" y2="0%">
+            <linearGradient id="dandiGradDual" x1="0%" y1="0%" x2="100%" y2="0%">
               <stop offset="0%" stopColor="#92400E" />
               <stop offset="50%" stopColor="#B45309" />
               <stop offset="100%" stopColor="#78350F" />
             </linearGradient>
           </defs>
 
-          {/* Secondary Resonator */}
-          <circle cx="645" cy="142" r="24" fill="url(#kudamGradLight)" stroke="#78350F" strokeWidth="1.5" />
-
-          {/* Main Resonator Bowl (Kudam) */}
-          <ellipse cx="145" cy="100" rx="82" ry="68" fill="url(#kudamGradLight)" stroke="#78350F" strokeWidth="2" />
+          <circle cx="645" cy="142" r="24" fill="url(#kudamGradDual)" stroke="#78350F" strokeWidth="1.5" />
+          <ellipse cx="145" cy="100" rx="82" ry="68" fill="url(#kudamGradDual)" stroke="#78350F" strokeWidth="2" />
           <circle cx="145" cy="100" r="22" fill="#451A03" stroke="#FDE68A" strokeOpacity="0.65" strokeWidth="1.5" />
+          <rect x="195" y="70" width="510" height="56" rx="8" fill="url(#dandiGradDual)" stroke="#78350F" strokeWidth="1.2" />
 
-          {/* Fretboard Neck (Dandi) */}
-          <rect x="195" y="70" width="510" height="56" rx="8" fill="url(#dandiGradLight)" stroke="#78350F" strokeWidth="1.2" />
-
-          {/* Frets */}
           {Array.from({ length: 14 }).map((_, i) => {
             const x = 235 + i * 32;
             return (
@@ -221,10 +215,7 @@ export const InteractiveVeena: React.FC = () => {
             );
           })}
 
-          {/* Bridge */}
           <rect x="172" y="73" width="10" height="50" rx="3" fill="#FEF3C7" />
-
-          {/* Yali Scroll Head */}
           <path
             d="M705 70 C745 55, 780 65, 775 95 C770 115, 745 120, 738 102 C733 90, 750 85, 754 96"
             fill="none"
@@ -233,7 +224,6 @@ export const InteractiveVeena: React.FC = () => {
             strokeLinecap="round"
           />
 
-          {/* Interactive 5 Swara Strings */}
           {STRINGS.map((str) => {
             const isPlucked = pluckedId === str.id;
             const isActive = activeSwara.id === str.id;
@@ -277,8 +267,8 @@ export const InteractiveVeena: React.FC = () => {
               onClick={() => handlePluck(str)}
               className={`rounded-lg border px-3 py-1.5 font-mono text-xs font-semibold transition-all ${
                 activeSwara.id === str.id
-                  ? 'border-[#D97706] bg-[#FEF3C7] text-[#B45309] shadow-2xs'
-                  : 'border-[#E2E8F0] bg-white text-[#475569] hover:border-[#D97706]/50 hover:text-[#0F172A]'
+                  ? 'border-[#D97706] bg-[#FEF3C7] text-[#B45309] shadow-2xs dark:border-[#F59E0B] dark:bg-[#F59E0B]/15 dark:text-[#F59E0B]'
+                  : 'border-[#E2E8F0] bg-white text-[#475569] hover:border-[#D97706]/50 hover:text-[#0F172A] dark:border-[#1F2737] dark:bg-[#090B10] dark:text-[#94A3B8] dark:hover:border-[#F59E0B]/50 dark:hover:text-white'
               }`}
             >
               {str.swara}
@@ -291,7 +281,7 @@ export const InteractiveVeena: React.FC = () => {
       </div>
 
       {/* Live Fluid Harmonic Wave Canvas */}
-      <div className="mt-5 overflow-hidden rounded-xl border border-[#E2E8F0] bg-white">
+      <div className="mt-5 overflow-hidden rounded-xl border border-[#E2E8F0] bg-white dark:border-[#1F2737] dark:bg-[#07090E]">
         <canvas
           ref={canvasRef}
           width={760}

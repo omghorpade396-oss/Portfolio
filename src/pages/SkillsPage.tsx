@@ -26,17 +26,17 @@ export const SkillsPage: React.FC = () => {
       <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8">
         {/* Page Header */}
         <div className="animate-fade-up max-w-3xl">
-          <p className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold uppercase tracking-wider text-[#2563EB]">
+          <p className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold uppercase tracking-wider text-[#2563EB] dark:text-[#10B981]">
             <Terminal className="h-3.5 w-3.5" />
             <span>// Technical &amp; Creative Stack</span>
           </p>
-          <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-[#0F172A] sm:text-4xl">
+          <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-[#0F172A] dark:text-[#F3F4F6] sm:text-4xl">
             Skills, AI Platforms &amp;{' '}
-            <span className="font-serif font-normal italic text-[#2563EB]">
+            <span className="font-serif font-normal italic text-[#2563EB] dark:text-[#10B981]">
               Disciplines
             </span>
           </h1>
-          <p className="mt-3 text-base leading-relaxed text-[#475569]">
+          <p className="mt-3 text-base leading-relaxed text-[#475569] dark:text-[#94A3B8]">
             A systematic toolkit uniting C language fundamentals, version
             control, seven AI-assisted engineering platforms, media editing,
             and formal Shastriya Sangit training.
@@ -54,8 +54,8 @@ export const SkillsPage: React.FC = () => {
                 onClick={() => setActiveFilter(key)}
                 className={`inline-flex items-center gap-2 rounded-xl border px-4 py-2 font-mono text-xs font-semibold transition-all duration-200 ${
                   isActive
-                    ? 'border-[#2563EB] bg-[#2563EB] text-white shadow-sm'
-                    : 'border-[#E2E8F0] bg-white text-[#475569] hover:border-[#2563EB] hover:text-[#2563EB]'
+                    ? 'border-[#2563EB] bg-[#2563EB] text-white shadow-sm dark:border-[#10B981] dark:bg-[#10B981] dark:text-[#04140E]'
+                    : 'border-[#E2E8F0] bg-white text-[#475569] hover:border-[#2563EB] hover:text-[#2563EB] dark:border-[#1F2737] dark:bg-[#11151E] dark:text-[#94A3B8] dark:hover:border-[#334155] dark:hover:text-[#F3F4F6]'
                 }`}
               >
                 <Icon className="h-3.5 w-3.5" />
@@ -74,22 +74,22 @@ export const SkillsPage: React.FC = () => {
                 key={skill.id}
                 maxTilt={10}
                 glowColor={`${skill.accentHex}24`}
-                className="group flex flex-col justify-between rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-xs transition-colors duration-300 hover:border-[#94A3B8]"
+                className="group flex flex-col justify-between rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-xs transition-colors duration-300 hover:border-[#94A3B8] dark:border-[#1F2737] dark:bg-[#11151E] dark:hover:border-[#334155]"
               >
                 <div>
                   <div className="flex items-start justify-between gap-4">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-2 transition-transform duration-300 group-hover:scale-110">
+                    <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-2 transition-transform duration-300 group-hover:scale-110 dark:border-[#1F2737] dark:bg-[#090B10]">
                       <Logo className="h-8 w-8" />
                     </div>
-                    <span className="rounded-full border border-[#E2E8F0] bg-[#F8FAFC] px-2.5 py-1 font-mono text-[10px] font-medium uppercase tracking-wider text-[#475569]">
+                    <span className="rounded-full border border-[#E2E8F0] bg-[#F8FAFC] px-2.5 py-1 font-mono text-[10px] font-medium uppercase tracking-wider text-[#475569] dark:border-[#1F2737] dark:bg-[#090B10] dark:text-[#94A3B8]">
                       {skill.role}
                     </span>
                   </div>
 
-                  <h2 className="mt-4 text-lg font-bold text-[#0F172A] transition-colors group-hover:text-[#2563EB]">
+                  <h2 className="mt-4 text-lg font-bold text-[#0F172A] transition-colors group-hover:text-[#2563EB] dark:text-[#F3F4F6] dark:group-hover:text-[#10B981]">
                     {skill.name}
                   </h2>
-                  <p className="mt-2 text-sm leading-relaxed text-[#475569]">
+                  <p className="mt-2 text-sm leading-relaxed text-[#475569] dark:text-[#94A3B8]">
                     {skill.description}
                   </p>
                 </div>

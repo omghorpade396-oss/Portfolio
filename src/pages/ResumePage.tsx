@@ -43,12 +43,12 @@ export const ResumePage: React.FC = () => {
     <div className="bg-code-grid min-h-[85vh] py-12">
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
         {/* Top Action Bar */}
-        <div className="no-print mb-6 flex flex-col justify-between gap-4 rounded-2xl border border-[#E2E8F0] bg-white p-4 shadow-xs sm:flex-row sm:items-center">
+        <div className="no-print mb-6 flex flex-col justify-between gap-4 rounded-2xl border border-[#E2E8F0] bg-white p-4 shadow-xs dark:border-[#1F2737] dark:bg-[#11151E] sm:flex-row sm:items-center">
           <div>
-            <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#2563EB]">
+            <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#2563EB] dark:text-[#10B981]">
               // Curriculum Vitae
             </p>
-            <h1 className="text-lg font-bold text-[#0F172A]">
+            <h1 className="text-lg font-bold text-[#0F172A] dark:text-[#F3F4F6]">
               {PERSONAL_INFO.fullName} — Resume
             </h1>
           </div>
@@ -57,7 +57,7 @@ export const ResumePage: React.FC = () => {
             <button
               type="button"
               onClick={handleDownloadPdf}
-              className="inline-flex items-center gap-2 rounded-xl bg-[#2563EB] px-4 py-2.5 text-xs font-bold text-white shadow-sm transition-all hover:bg-[#1D4ED8]"
+              className="inline-flex items-center gap-2 rounded-xl bg-[#2563EB] px-4 py-2.5 text-xs font-bold text-white shadow-sm transition-all hover:bg-[#1D4ED8] dark:bg-[#10B981] dark:text-[#04140E] dark:hover:bg-[#34D399]"
             >
               <Download className="h-4 w-4" />
               <span>Download PDF</span>
@@ -66,7 +66,7 @@ export const ResumePage: React.FC = () => {
             <button
               type="button"
               onClick={() => window.print()}
-              className="inline-flex items-center gap-2 rounded-xl border border-[#CBD5E1] bg-[#F8FAFC] px-4 py-2.5 text-xs font-semibold text-[#0F172A] transition-colors hover:border-[#2563EB] hover:bg-white hover:text-[#2563EB]"
+              className="inline-flex items-center gap-2 rounded-xl border border-[#CBD5E1] bg-[#F8FAFC] px-4 py-2.5 text-xs font-semibold text-[#0F172A] transition-colors hover:border-[#2563EB] hover:bg-white hover:text-[#2563EB] dark:border-[#1F2737] dark:bg-[#090B10] dark:text-[#F3F4F6] dark:hover:border-[#10B981] dark:hover:text-[#10B981]"
             >
               <Printer className="h-4 w-4" />
               <span>Print / Save as PDF</span>
@@ -75,14 +75,14 @@ export const ResumePage: React.FC = () => {
         </div>
 
         {pdfNotice && (
-          <div className="no-print mb-6 flex items-start gap-2.5 rounded-xl border border-[#FDE68A] bg-[#FEF3C7] px-4 py-3 text-xs text-[#92400E]">
-            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#D97706]" />
+          <div className="no-print mb-6 flex items-start gap-2.5 rounded-xl border border-[#FDE68A] bg-[#FEF3C7] px-4 py-3 text-xs text-[#92400E] dark:border-[#F59E0B]/40 dark:bg-[#F59E0B]/10 dark:text-[#FDE68A]">
+            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#D97706] dark:text-[#F59E0B]" />
             <span>{pdfNotice}</span>
           </div>
         )}
 
-        {/* Crisp Printable Resume Sheet */}
-        <article className="print-sheet animate-fade-up rounded-2xl border border-[#E2E8F0] bg-white p-8 text-[#0F172A] shadow-md sm:p-12">
+        {/* Crisp Printable Resume Sheet (Always clean paper white for readability & PDF export) */}
+        <article className="print-sheet animate-fade-up rounded-2xl border border-[#E2E8F0] bg-white p-8 text-[#0F172A] shadow-md dark:border-[#1F2737] sm:p-12">
           {/* Resume Header */}
           <header className="border-b-2 border-[#0F172A] pb-6">
             <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
