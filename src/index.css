@@ -10,16 +10,16 @@
   html {
     scroll-behavior: smooth;
     font-family: var(--font-sans);
-    background-color: #090B10;
-    color: #F3F4F6;
+    background-color: #F5F7FA;
+    color: #0F172A;
   }
 }
 
-/* Systematic engineering blueprint grid */
+/* Systematic daylight engineering blueprint grid */
 .bg-code-grid {
   background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    linear-gradient(to right, rgba(15, 23, 42, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.045) 1px, transparent 1px);
   background-size: 36px 36px;
 }
 
@@ -102,7 +102,7 @@
   animation: stringPluck 0.55s ease-out;
 }
 
-/* Print styles for Resume so it prints crisp white */
+/* Print styles for Resume */
 @media print {
   body {
     background: #ffffff !important;
@@ -115,7 +115,7 @@
   }
   .print-sheet {
     background: #ffffff !important;
-    color: #141413 !important;
+    color: #0F172A !important;
     box-shadow: none !important;
     border: none !important;
     padding: 0 !important;

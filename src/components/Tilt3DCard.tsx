@@ -11,7 +11,7 @@ export const Tilt3DCard: React.FC<Tilt3DCardProps> = ({
   children,
   className = '',
   maxTilt = 9,
-  glowColor = 'rgba(16, 185, 129, 0.14)',
+  glowColor = 'rgba(37, 99, 235, 0.12)',
 }) => {
   const cardRef = useRef<HTMLDivElement | null>(null);
   const [transform, setTransform] = useState(

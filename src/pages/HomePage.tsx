@@ -31,11 +31,9 @@ export const HomePage: React.FC = () => {
       {/* Hero Section */}
       <section className="relative mx-auto max-w-6xl px-4 pb-16 pt-12 sm:px-6 sm:pt-16 lg:px-8">
         <div className="animate-fade-up flex flex-wrap items-center justify-between gap-4">
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#1F2737] bg-[#11151E] px-3.5 py-1.5 text-xs font-medium text-[#F3F4F6]">
-            <span className="h-2 w-2 animate-pulse rounded-full bg-[#10B981]" />
-            <span className="font-mono text-[#10B981]">
-              {PERSONAL_INFO.competition}
-            </span>
+          <div className="inline-flex items-center gap-2 rounded-full border border-[#DBEAFE] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#1D4ED8] shadow-2xs">
+            <span className="h-2 w-2 animate-pulse rounded-full bg-[#2563EB]" />
+            <span className="font-mono">{PERSONAL_INFO.competition}</span>
           </div>
           <span className="font-mono text-xs text-[#64748B]">
             // status: active_builder &bull; tkiet_warana
@@ -45,25 +43,25 @@ export const HomePage: React.FC = () => {
         <div className="mt-8 grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
           {/* Left Hero Copy */}
           <div className="lg:col-span-6">
-            <h1 className="animate-fade-up animate-delay-100 text-4xl font-extrabold tracking-tight text-[#F3F4F6] sm:text-5xl lg:leading-[1.08]">
+            <h1 className="animate-fade-up animate-delay-100 text-4xl font-extrabold tracking-tight text-[#0F172A] sm:text-5xl lg:leading-[1.08]">
               Engineering Logic.{' '}
-              <span className="font-serif font-normal italic text-[#10B981]">
+              <span className="font-serif font-normal italic text-[#2563EB]">
                 AI Velocity.
               </span>{' '}
-              <span className="text-[#F59E0B]">Classical</span> Discipline.
+              <span className="text-[#D97706]">Classical</span> Discipline.
             </h1>
 
-            <p className="animate-fade-up animate-delay-200 mt-5 text-base leading-relaxed text-[#94A3B8]">
+            <p className="animate-fade-up animate-delay-200 mt-5 text-base leading-relaxed text-[#475569]">
               I am{' '}
-              <strong className="font-semibold text-[#F3F4F6]">
+              <strong className="font-semibold text-[#0F172A]">
                 {PERSONAL_INFO.fullName}
               </strong>
               , pursuing{' '}
-              <strong className="font-semibold text-[#F3F4F6]">
+              <strong className="font-semibold text-[#0F172A]">
                 B.Tech in CSBS
               </strong>{' '}
               at TKIET Warananagar. As a{' '}
-              <strong className="font-semibold text-[#10B981]">
+              <strong className="font-semibold text-[#2563EB]">
                 CodeByte Technical Member
               </strong>
               , I fuse C programming, modern AI-assisted engineering, and three
@@ -77,7 +75,7 @@ export const HomePage: React.FC = () => {
               <div className="flex flex-col gap-3">
                 <Link
                   to="/resume"
-                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#10B981] px-5 py-3 text-sm font-bold text-[#04140E] shadow-lg transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#34D399]"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#2563EB] px-5 py-3 text-sm font-bold text-white shadow-md shadow-[#2563EB]/20 transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#1D4ED8]"
                 >
                   <FileText className="h-4 w-4" />
                   <span>Interactive Resume</span>
@@ -86,9 +84,9 @@ export const HomePage: React.FC = () => {
 
                 <Link
                   to="/achievements"
-                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#1F2737] bg-[#11151E] px-5 py-3 text-sm font-semibold text-[#F3F4F6] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#F59E0B] hover:text-[#F59E0B]"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#CBD5E1] bg-white px-5 py-3 text-sm font-semibold text-[#0F172A] shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#D97706] hover:text-[#B45309]"
                 >
-                  <Award className="h-4 w-4 text-[#F59E0B]" />
+                  <Award className="h-4 w-4 text-[#D97706]" />
                   <span>Certificates</span>
                 </Link>
 
@@ -96,9 +94,9 @@ export const HomePage: React.FC = () => {
                   href={PERSONAL_INFO.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#1F2737] bg-[#0D1119] px-5 py-2.5 text-xs font-mono font-medium text-[#94A3B8] transition-all duration-200 hover:border-[#3B82F6] hover:text-white"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-5 py-2.5 font-mono text-xs font-medium text-[#475569] transition-all duration-200 hover:border-[#0F172A] hover:bg-white hover:text-[#0F172A]"
                 >
-                  <GitHubLogo className="h-4 w-4" />
+                  <GitHubLogo className="h-4 w-4 text-[#0F172A]" />
                   <span>@{PERSONAL_INFO.githubHandle}</span>
                   <ArrowUpRight className="h-3.5 w-3.5 opacity-60" />
                 </a>
@@ -122,57 +120,57 @@ export const HomePage: React.FC = () => {
       >
         <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
           <Tilt3DCard
-            className="rounded-2xl border border-[#1F2737] bg-[#11151E] p-6"
-            glowColor="rgba(59, 130, 246, 0.16)"
+            className="rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-xs"
+            glowColor="rgba(37, 99, 235, 0.1)"
           >
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#3B82F6]/30 bg-[#3B82F6]/10 text-[#3B82F6]">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EFF6FF] text-[#2563EB]">
               <GraduationCap className="h-5 w-5" />
             </div>
-            <p className="mt-4 font-mono text-[11px] uppercase tracking-wider text-[#3B82F6]">
+            <p className="mt-4 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#2563EB]">
               01 // Academic Core
             </p>
-            <h2 className="mt-1 text-lg font-bold text-[#F3F4F6]">
+            <h2 className="mt-1 text-lg font-bold text-[#0F172A]">
               CSBS @ TKIET Warananagar
             </h2>
-            <p className="mt-2 text-sm leading-relaxed text-[#94A3B8]">
+            <p className="mt-2 text-sm leading-relaxed text-[#475569]">
               Computer Science &amp; Business Systems — a TCS-designed
               curriculum uniting systems engineering with business logic.
             </p>
           </Tilt3DCard>
 
           <Tilt3DCard
-            className="rounded-2xl border border-[#1F2737] bg-[#11151E] p-6"
-            glowColor="rgba(16, 185, 129, 0.16)"
+            className="rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-xs"
+            glowColor="rgba(5, 150, 105, 0.1)"
           >
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#10B981]/30 bg-[#10B981]/10 text-[#10B981]">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#ECFDF5] text-[#059669]">
               <Terminal className="h-5 w-5" />
             </div>
-            <p className="mt-4 font-mono text-[11px] uppercase tracking-wider text-[#10B981]">
+            <p className="mt-4 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#059669]">
               02 // Technical Club
             </p>
-            <h2 className="mt-1 text-lg font-bold text-[#F3F4F6]">
+            <h2 className="mt-1 text-lg font-bold text-[#0F172A]">
               CodeByte Technical Member
             </h2>
-            <p className="mt-2 text-sm leading-relaxed text-[#94A3B8]">
+            <p className="mt-2 text-sm leading-relaxed text-[#475569]">
               Selected technical member of TKIET&apos;s coding club, building
               C language fluency, GitHub workflows, and peer solutions.
             </p>
           </Tilt3DCard>
 
           <Tilt3DCard
-            className="rounded-2xl border border-[#1F2737] bg-[#11151E] p-6"
-            glowColor="rgba(245, 158, 11, 0.16)"
+            className="rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-xs"
+            glowColor="rgba(217, 119, 6, 0.1)"
           >
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#F59E0B]/30 bg-[#F59E0B]/10 text-[#F59E0B]">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#FEF3C7] text-[#D97706]">
               <Music className="h-5 w-5" />
             </div>
-            <p className="mt-4 font-mono text-[11px] uppercase tracking-wider text-[#F59E0B]">
+            <p className="mt-4 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#B45309]">
               03 // Innovation &amp; Arts
             </p>
-            <h2 className="mt-1 text-lg font-bold text-[#F3F4F6]">
+            <h2 className="mt-1 text-lg font-bold text-[#0F172A]">
               IEDC &amp; Shastriya Sangit
             </h2>
-            <p className="mt-2 text-sm leading-relaxed text-[#94A3B8]">
+            <p className="mt-2 text-sm leading-relaxed text-[#475569]">
               Completed 3 Praveshika classical music exams alongside IEDC
               events: Illuminate by IIT Bombay and Diwali Challenge 2026.
             </p>
@@ -199,17 +197,17 @@ export const HomePage: React.FC = () => {
       >
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
-            <div className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold uppercase tracking-wider text-[#10B981]">
+            <div className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold uppercase tracking-wider text-[#2563EB]">
               <Sparkles className="h-3.5 w-3.5" />
               <span>// Technical &amp; AI Ecosystem</span>
             </div>
-            <h2 className="mt-2 text-2xl font-bold tracking-tight text-[#F3F4F6] sm:text-3xl">
+            <h2 className="mt-2 text-2xl font-bold tracking-tight text-[#0F172A] sm:text-3xl">
               Interactive 3D Stack &amp; AI Platforms
             </h2>
           </div>
           <Link
             to="/skills"
-            className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-[#10B981] transition-transform hover:translate-x-0.5"
+            className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-[#2563EB] transition-transform hover:translate-x-0.5"
           >
             <span>cd /skills</span>
             <ArrowRight className="h-4 w-4" />
@@ -223,11 +221,11 @@ export const HomePage: React.FC = () => {
               <Tilt3DCard
                 key={skill.id}
                 maxTilt={11}
-                glowColor={`${skill.accentHex}33`}
-                className="group rounded-xl border border-[#1F2737] bg-[#11151E] p-4 transition-colors duration-250 hover:border-[#334155]"
+                glowColor={`${skill.accentHex}24`}
+                className="group rounded-xl border border-[#E2E8F0] bg-white p-4 shadow-2xs transition-colors duration-250 hover:border-[#94A3B8]"
               >
                 <div className="flex items-center justify-between">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-[#1F2737] bg-[#090B10] p-1.5 transition-transform duration-250 group-hover:scale-110">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-1.5 transition-transform duration-250 group-hover:scale-110">
                     <Logo className="h-7 w-7" />
                   </div>
                   <span className="font-mono text-[10px] text-[#64748B] opacity-0 transition-opacity duration-200 group-hover:opacity-100">
@@ -235,10 +233,10 @@ export const HomePage: React.FC = () => {
                   </span>
                 </div>
                 <div className="mt-3">
-                  <h3 className="text-sm font-bold text-[#F3F4F6]">
+                  <h3 className="text-sm font-bold text-[#0F172A]">
                     {skill.name}
                   </h3>
-                  <p className="mt-0.5 text-xs text-[#94A3B8]">{skill.role}</p>
+                  <p className="mt-0.5 text-xs text-[#64748B]">{skill.role}</p>
                 </div>
               </Tilt3DCard>
             );
@@ -253,20 +251,20 @@ export const HomePage: React.FC = () => {
           achievementsReveal.visible ? 'reveal-visible' : ''
         }`}
       >
-        <div className="rounded-2xl border border-[#1F2737] bg-[#11151E] p-6 sm:p-8">
-          <div className="flex flex-col justify-between gap-4 border-b border-[#1F2737] pb-6 sm:flex-row sm:items-center">
+        <div className="rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-xs sm:p-8">
+          <div className="flex flex-col justify-between gap-4 border-b border-[#E2E8F0] pb-6 sm:flex-row sm:items-center">
             <div>
-              <div className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold uppercase tracking-wider text-[#F59E0B]">
+              <div className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold uppercase tracking-wider text-[#B45309]">
                 <Layers className="h-3.5 w-3.5" />
                 <span>// Verified Milestones</span>
               </div>
-              <h2 className="mt-1.5 text-2xl font-bold text-[#F3F4F6]">
+              <h2 className="mt-1.5 text-2xl font-bold text-[#0F172A]">
                 Campus Leadership &amp; Certifications
               </h2>
             </div>
             <Link
               to="/achievements"
-              className="inline-flex items-center gap-2 rounded-lg border border-[#10B981]/40 bg-[#10B981]/15 px-4 py-2.5 font-mono text-xs font-semibold text-[#10B981] transition-colors hover:bg-[#10B981] hover:text-[#04140E]"
+              className="inline-flex items-center gap-2 rounded-lg bg-[#0F172A] px-4 py-2.5 font-mono text-xs font-semibold text-white transition-colors hover:bg-[#2563EB]"
             >
               <Code2 className="h-4 w-4" />
               <span>Inspect All 4 Certificates</span>
@@ -277,23 +275,23 @@ export const HomePage: React.FC = () => {
             {ACHIEVEMENTS.map((item) => (
               <div
                 key={item.id}
-                className="rounded-xl border border-[#1F2737] bg-[#090B10] p-5 transition-all duration-200 hover:border-[#10B981]/40"
+                className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-5 transition-all duration-200 hover:border-[#2563EB]/40 hover:bg-white"
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#10B981]">
+                  <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#2563EB]">
                     {item.category}
                   </span>
-                  <span className="rounded-full border border-[#1F2737] bg-[#11151E] px-2.5 py-0.5 font-mono text-[10px] text-[#94A3B8]">
+                  <span className="rounded-full border border-[#E2E8F0] bg-white px-2.5 py-0.5 font-mono text-[10px] text-[#475569]">
                     {item.period}
                   </span>
                 </div>
-                <h3 className="mt-2 text-base font-bold text-[#F3F4F6]">
+                <h3 className="mt-2 text-base font-bold text-[#0F172A]">
                   {item.title}
                 </h3>
-                <p className="text-xs font-medium text-[#94A3B8]">
+                <p className="text-xs font-medium text-[#64748B]">
                   {item.organization}
                 </p>
-                <p className="mt-2 text-sm leading-relaxed text-[#94A3B8]">
+                <p className="mt-2 text-sm leading-relaxed text-[#475569]">
                   {item.summary}
                 </p>
               </div>

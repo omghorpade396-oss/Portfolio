@@ -13,8 +13,8 @@ const CertificateCard: React.FC<CertificateCardProps> = ({ cert, onSelect }) => 
 
   return (
     <Tilt3DCard
-      className="rounded-2xl border border-[#1F2737] bg-[#11151E] transition-colors duration-300 hover:border-[#F59E0B]/50"
-      glowColor="rgba(245, 158, 11, 0.14)"
+      className="rounded-2xl border border-[#E2E8F0] bg-white shadow-xs transition-all duration-300 hover:border-[#2563EB]/40 hover:shadow-md"
+      glowColor="rgba(37, 99, 235, 0.1)"
     >
       <article
         onClick={() => onSelect(cert)}
@@ -30,7 +30,7 @@ const CertificateCard: React.FC<CertificateCardProps> = ({ cert, onSelect }) => 
         className="group flex cursor-pointer flex-col focus:outline-none"
       >
         {/* Certificate Visual Frame */}
-        <div className="relative aspect-[16/11] w-full overflow-hidden border-b border-[#1F2737] bg-[#0B0E15]">
+        <div className="relative aspect-[16/11] w-full overflow-hidden border-b border-[#E2E8F0] bg-[#F8FAFC]">
           {!imgFailed ? (
             <img
               src={cert.imagePath}
@@ -39,25 +39,25 @@ const CertificateCard: React.FC<CertificateCardProps> = ({ cert, onSelect }) => 
               className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
             />
           ) : (
-            <div className="flex h-full w-full flex-col justify-between bg-gradient-to-br from-[#11151E] to-[#090B10] p-5">
+            <div className="flex h-full w-full flex-col justify-between bg-gradient-to-br from-white to-[#F1F5F9] p-5">
               <div className="flex items-center justify-between">
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#1F2737] bg-[#090B10] px-2.5 py-1 font-mono text-[10px] font-medium text-[#94A3B8]">
-                  <Award className="h-3 w-3 text-[#F59E0B]" />
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#E2E8F0] bg-white px-2.5 py-1 font-mono text-[10px] font-medium text-[#475569]">
+                  <Award className="h-3 w-3 text-[#D97706]" />
                   {cert.category}
                 </span>
-                <span className="font-mono text-[11px] font-semibold text-[#10B981]">
+                <span className="font-mono text-[11px] font-semibold text-[#2563EB]">
                   {cert.year}
                 </span>
               </div>
 
-              <div className="my-auto border-y border-dashed border-[#1F2737] py-4 text-center">
+              <div className="my-auto border-y border-dashed border-[#CBD5E1] py-4 text-center">
                 <p className="font-mono text-[10px] uppercase tracking-widest text-[#64748B]">
                   Certificate of Achievement
                 </p>
-                <h4 className="mt-1 font-serif text-xl italic text-[#F3F4F6]">
+                <h4 className="mt-1 font-serif text-xl italic text-[#0F172A]">
                   {cert.title}
                 </h4>
-                <p className="mt-1 text-xs font-medium text-[#94A3B8]">
+                <p className="mt-1 text-xs font-medium text-[#475569]">
                   {cert.issuer}
                 </p>
               </div>
@@ -67,7 +67,7 @@ const CertificateCard: React.FC<CertificateCardProps> = ({ cert, onSelect }) => 
                   <FileImage className="h-3.5 w-3.5" />
                   {cert.filename}
                 </span>
-                <span className="font-mono font-medium text-[#F59E0B]">
+                <span className="font-mono font-medium text-[#2563EB]">
                   Ready for asset
                 </span>
               </div>
@@ -75,9 +75,9 @@ const CertificateCard: React.FC<CertificateCardProps> = ({ cert, onSelect }) => 
           )}
 
           {/* Hover Overlay */}
-          <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-[#090B10]/0 transition-colors duration-300 group-hover:bg-[#090B10]/45">
-            <span className="inline-flex translate-y-2 items-center gap-1.5 rounded-full border border-[#F59E0B]/40 bg-[#11151E]/95 px-3.5 py-1.5 text-xs font-semibold text-[#F3F4F6] opacity-0 shadow-lg transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
-              <Maximize2 className="h-3.5 w-3.5 text-[#F59E0B]" />
+          <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-[#0F172A]/0 transition-colors duration-300 group-hover:bg-[#0F172A]/15">
+            <span className="inline-flex translate-y-2 items-center gap-1.5 rounded-full border border-[#E2E8F0] bg-white/95 px-3.5 py-1.5 text-xs font-semibold text-[#0F172A] opacity-0 shadow-md transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
+              <Maximize2 className="h-3.5 w-3.5 text-[#2563EB]" />
               Inspect Certificate
             </span>
           </div>
@@ -87,19 +87,19 @@ const CertificateCard: React.FC<CertificateCardProps> = ({ cert, onSelect }) => 
         <div className="flex flex-1 flex-col justify-between p-5">
           <div>
             <div className="flex items-center justify-between gap-2">
-              <span className="font-mono text-[11px] font-medium uppercase tracking-wider text-[#F59E0B]">
+              <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#2563EB]">
                 {cert.category}
               </span>
-              <span className="inline-flex items-center gap-1 text-[11px] font-medium text-[#10B981]">
+              <span className="inline-flex items-center gap-1 text-[11px] font-medium text-[#059669]">
                 <CheckCircle2 className="h-3.5 w-3.5" />
                 Verified
               </span>
             </div>
-            <h3 className="mt-1.5 text-base font-bold text-[#F3F4F6] transition-colors group-hover:text-[#F59E0B]">
+            <h3 className="mt-1.5 text-base font-bold text-[#0F172A] transition-colors group-hover:text-[#2563EB]">
               {cert.title}
             </h3>
-            <p className="mt-1 text-xs font-medium text-[#94A3B8]">{cert.issuer}</p>
-            <p className="mt-2.5 text-sm leading-relaxed text-[#94A3B8]">
+            <p className="mt-1 text-xs font-medium text-[#64748B]">{cert.issuer}</p>
+            <p className="mt-2.5 text-sm leading-relaxed text-[#475569]">
               {cert.description}
             </p>
           </div>
@@ -136,27 +136,27 @@ export const CertificateGallery: React.FC = () => {
       {/* Lightbox Modal */}
       {selected && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#05070A]/85 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#0F172A]/60 p-4 backdrop-blur-xs"
           onClick={() => setSelected(null)}
           role="dialog"
           aria-modal="true"
           aria-label={selected.title}
         >
           <div
-            className="relative w-full max-w-3xl overflow-hidden rounded-2xl border border-[#1F2737] bg-[#11151E] shadow-2xl animate-fade-up"
+            className="relative w-full max-w-3xl overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white shadow-2xl animate-fade-up"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between border-b border-[#1F2737] bg-[#0D1119] px-5 py-4">
+            <div className="flex items-center justify-between border-b border-[#E2E8F0] bg-[#F8FAFC] px-5 py-4">
               <div>
-                <p className="font-mono text-[11px] uppercase tracking-wider text-[#F59E0B]">
+                <p className="font-mono text-[11px] uppercase tracking-wider text-[#2563EB]">
                   {selected.category} &bull; {selected.year}
                 </p>
-                <h3 className="text-lg font-bold text-[#F3F4F6]">{selected.title}</h3>
+                <h3 className="text-lg font-bold text-[#0F172A]">{selected.title}</h3>
               </div>
               <button
                 type="button"
                 onClick={() => setSelected(null)}
-                className="rounded-lg border border-[#1F2737] bg-[#090B10] p-2 text-[#94A3B8] transition-colors hover:border-[#F59E0B] hover:text-white"
+                className="rounded-lg border border-[#E2E8F0] bg-white p-2 text-[#64748B] transition-colors hover:border-[#2563EB] hover:text-[#0F172A]"
                 aria-label="Close certificate preview"
               >
                 <X className="h-4 w-4" />
@@ -164,7 +164,7 @@ export const CertificateGallery: React.FC = () => {
             </div>
 
             <div className="p-5">
-              <div className="overflow-hidden rounded-xl border border-[#1F2737] bg-[#090B10]">
+              <div className="overflow-hidden rounded-xl border border-[#E2E8F0] bg-[#F8FAFC]">
                 {!modalImgFailed ? (
                   <img
                     src={selected.imagePath}
@@ -174,22 +174,22 @@ export const CertificateGallery: React.FC = () => {
                   />
                 ) : (
                   <div className="flex flex-col items-center justify-center px-6 py-16 text-center">
-                    <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-[#1F2737] bg-[#11151E]">
-                      <Award className="h-7 w-7 text-[#F59E0B]" />
+                    <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-[#E2E8F0] bg-white shadow-xs">
+                      <Award className="h-7 w-7 text-[#D97706]" />
                     </div>
-                    <h4 className="mt-4 font-serif text-2xl italic text-[#F3F4F6]">
+                    <h4 className="mt-4 font-serif text-2xl italic text-[#0F172A]">
                       {selected.title}
                     </h4>
-                    <p className="mt-1 text-sm font-medium text-[#94A3B8]">
+                    <p className="mt-1 text-sm font-medium text-[#475569]">
                       Issued by {selected.issuer}
                     </p>
-                    <div className="mt-5 rounded-lg border border-dashed border-[#1F2737] bg-[#11151E] px-4 py-2.5 font-mono text-xs text-[#94A3B8]">
-                      Asset path: <span className="font-semibold text-[#F59E0B]">{selected.filename}</span>
+                    <div className="mt-5 rounded-lg border border-dashed border-[#CBD5E1] bg-white px-4 py-2.5 font-mono text-xs text-[#475569]">
+                      Asset path: <span className="font-semibold text-[#2563EB]">{selected.filename}</span>
                     </div>
                   </div>
                 )}
               </div>
-              <p className="mt-4 text-sm leading-relaxed text-[#94A3B8]">
+              <p className="mt-4 text-sm leading-relaxed text-[#475569]">
                 {selected.description}
               </p>
             </div>

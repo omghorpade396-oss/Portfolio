@@ -43,16 +43,16 @@ export const ContactPage: React.FC = () => {
     <div className="bg-code-grid min-h-[80vh]">
       <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="animate-fade-up max-w-2xl">
-          <p className="font-mono text-xs font-semibold uppercase tracking-wider text-[#10B981]">
+          <p className="font-mono text-xs font-semibold uppercase tracking-wider text-[#2563EB]">
             // Get In Touch
           </p>
-          <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-[#F3F4F6] sm:text-4xl">
+          <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-[#0F172A] sm:text-4xl">
             Let&apos;s Connect &amp;{' '}
-            <span className="font-serif font-normal italic text-[#10B981]">
+            <span className="font-serif font-normal italic text-[#2563EB]">
               Collaborate
             </span>
           </h1>
-          <p className="mt-3 text-base leading-relaxed text-[#94A3B8]">
+          <p className="mt-3 text-base leading-relaxed text-[#475569]">
             Open to technical collaborations, CodeByte coding initiatives, IEDC
             projects, and developer community events at TKIET Warananagar.
           </p>
@@ -63,10 +63,10 @@ export const ContactPage: React.FC = () => {
           <div className="space-y-4 lg:col-span-5">
             <Tilt3DCard
               maxTilt={6}
-              className="flex items-center justify-between rounded-2xl border border-[#1F2737] bg-[#11151E] p-5"
+              className="flex items-center justify-between rounded-2xl border border-[#E2E8F0] bg-white p-5 shadow-xs"
             >
               <div className="flex items-center gap-4">
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#10B981]/30 bg-[#10B981]/10 text-[#10B981]">
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#EFF6FF] text-[#2563EB]">
                   <Phone className="h-5 w-5" />
                 </div>
                 <div>
@@ -75,7 +75,7 @@ export const ContactPage: React.FC = () => {
                   </p>
                   <a
                     href={`tel:${PERSONAL_INFO.phone}`}
-                    className="text-base font-bold text-[#F3F4F6] hover:text-[#10B981]"
+                    className="text-base font-bold text-[#0F172A] hover:text-[#2563EB]"
                   >
                     {PERSONAL_INFO.phoneFormatted}
                   </a>
@@ -84,11 +84,11 @@ export const ContactPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => handleCopy(PERSONAL_INFO.phone, 'phone')}
-                className="rounded-lg border border-[#1F2737] bg-[#090B10] p-2 text-[#94A3B8] transition-colors hover:border-[#10B981] hover:text-white"
+                className="rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-2 text-[#64748B] transition-colors hover:border-[#2563EB] hover:text-[#0F172A]"
                 aria-label="Copy mobile number"
               >
                 {copiedField === 'phone' ? (
-                  <Check className="h-4 w-4 text-[#10B981]" />
+                  <Check className="h-4 w-4 text-[#059669]" />
                 ) : (
                   <Copy className="h-4 w-4" />
                 )}
@@ -97,10 +97,10 @@ export const ContactPage: React.FC = () => {
 
             <Tilt3DCard
               maxTilt={6}
-              className="flex items-center justify-between rounded-2xl border border-[#1F2737] bg-[#11151E] p-5"
+              className="flex items-center justify-between rounded-2xl border border-[#E2E8F0] bg-white p-5 shadow-xs"
             >
               <div className="flex items-center gap-4">
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#10B981]/30 bg-[#10B981]/10 text-[#10B981]">
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#EFF6FF] text-[#2563EB]">
                   <Mail className="h-5 w-5" />
                 </div>
                 <div className="min-w-0">
@@ -109,7 +109,7 @@ export const ContactPage: React.FC = () => {
                   </p>
                   <a
                     href={`mailto:${PERSONAL_INFO.email}`}
-                    className="block truncate text-sm font-bold text-[#F3F4F6] hover:text-[#10B981] sm:text-base"
+                    className="block truncate text-sm font-bold text-[#0F172A] hover:text-[#2563EB] sm:text-base"
                   >
                     {PERSONAL_INFO.email}
                   </a>
@@ -118,11 +118,11 @@ export const ContactPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => handleCopy(PERSONAL_INFO.email, 'email')}
-                className="rounded-lg border border-[#1F2737] bg-[#090B10] p-2 text-[#94A3B8] transition-colors hover:border-[#10B981] hover:text-white"
+                className="rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-2 text-[#64748B] transition-colors hover:border-[#2563EB] hover:text-[#0F172A]"
                 aria-label="Copy email address"
               >
                 {copiedField === 'email' ? (
-                  <Check className="h-4 w-4 text-[#10B981]" />
+                  <Check className="h-4 w-4 text-[#059669]" />
                 ) : (
                   <Copy className="h-4 w-4" />
                 )}
@@ -133,33 +133,33 @@ export const ContactPage: React.FC = () => {
               href={PERSONAL_INFO.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center justify-between rounded-2xl border border-[#1F2737] bg-[#11151E] p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#3B82F6]"
+              className="flex items-center justify-between rounded-2xl border border-[#E2E8F0] bg-white p-5 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#2563EB]"
             >
               <div className="flex items-center gap-4">
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#1F2737] bg-[#090B10] text-[#F3F4F6]">
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#F8FAFC] text-[#0F172A]">
                   <GitHubLogo className="h-5 w-5" />
                 </div>
                 <div>
                   <p className="font-mono text-[11px] uppercase tracking-wider text-[#64748B]">
                     GitHub Profile
                   </p>
-                  <p className="text-base font-bold text-[#F3F4F6]">
+                  <p className="text-base font-bold text-[#0F172A]">
                     @{PERSONAL_INFO.githubHandle}
                   </p>
                 </div>
               </div>
-              <ArrowUpRight className="h-4 w-4 text-[#94A3B8]" />
+              <ArrowUpRight className="h-4 w-4 text-[#64748B]" />
             </a>
 
-            <div className="flex items-center gap-4 rounded-2xl border border-[#1F2737] bg-[#0D1119] p-5">
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#F59E0B]/30 bg-[#F59E0B]/10 text-[#F59E0B]">
+            <div className="flex items-center gap-4 rounded-2xl border border-[#FDE68A] bg-[#FFFBEB] p-5">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white text-[#D97706] shadow-2xs">
                 <MapPin className="h-5 w-5" />
               </div>
               <div>
-                <p className="font-mono text-[11px] uppercase tracking-wider text-[#64748B]">
+                <p className="font-mono text-[11px] uppercase tracking-wider text-[#B45309]">
                   Campus
                 </p>
-                <p className="text-sm font-bold text-[#F3F4F6]">
+                <p className="text-sm font-bold text-[#0F172A]">
                   {PERSONAL_INFO.college}
                 </p>
               </div>
@@ -170,12 +170,12 @@ export const ContactPage: React.FC = () => {
           <div className="lg:col-span-7">
             <form
               onSubmit={handleSubmit}
-              className="rounded-2xl border border-[#1F2737] bg-[#11151E] p-6 shadow-xl sm:p-8"
+              className="rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-sm sm:p-8"
             >
-              <h2 className="text-xl font-bold text-[#F3F4F6]">
+              <h2 className="text-xl font-bold text-[#0F172A]">
                 Send a Direct Message
               </h2>
-              <p className="mt-1 text-sm text-[#94A3B8]">
+              <p className="mt-1 text-sm text-[#475569]">
                 Compose a message and launch your default mail client directly.
               </p>
 
@@ -183,7 +183,7 @@ export const ContactPage: React.FC = () => {
                 <div>
                   <label
                     htmlFor="contact-name"
-                    className="block font-mono text-xs font-medium text-[#94A3B8]"
+                    className="block font-mono text-xs font-medium text-[#475569]"
                   >
                     Your Name
                   </label>
@@ -194,14 +194,14 @@ export const ContactPage: React.FC = () => {
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="e.g., GDG Judge / Recruiter"
-                    className="mt-1.5 w-full rounded-xl border border-[#1F2737] bg-[#090B10] px-4 py-2.5 text-sm text-[#F3F4F6] placeholder-[#475569] outline-none transition-colors focus:border-[#10B981]"
+                    className="mt-1.5 w-full rounded-xl border border-[#CBD5E1] bg-[#F8FAFC] px-4 py-2.5 text-sm text-[#0F172A] placeholder-[#94A3B8] outline-none transition-colors focus:border-[#2563EB] focus:bg-white"
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor="contact-email"
-                    className="block font-mono text-xs font-medium text-[#94A3B8]"
+                    className="block font-mono text-xs font-medium text-[#475569]"
                   >
                     Your Email
                   </label>
@@ -212,14 +212,14 @@ export const ContactPage: React.FC = () => {
                     value={senderEmail}
                     onChange={(e) => setSenderEmail(e.target.value)}
                     placeholder="name@example.com"
-                    className="mt-1.5 w-full rounded-xl border border-[#1F2737] bg-[#090B10] px-4 py-2.5 text-sm text-[#F3F4F6] placeholder-[#475569] outline-none transition-colors focus:border-[#10B981]"
+                    className="mt-1.5 w-full rounded-xl border border-[#CBD5E1] bg-[#F8FAFC] px-4 py-2.5 text-sm text-[#0F172A] placeholder-[#94A3B8] outline-none transition-colors focus:border-[#2563EB] focus:bg-white"
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor="contact-message"
-                    className="block font-mono text-xs font-medium text-[#94A3B8]"
+                    className="block font-mono text-xs font-medium text-[#475569]"
                   >
                     Message
                   </label>
@@ -230,13 +230,13 @@ export const ContactPage: React.FC = () => {
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
                     placeholder="Write your message here..."
-                    className="mt-1.5 w-full resize-none rounded-xl border border-[#1F2737] bg-[#090B10] px-4 py-2.5 text-sm text-[#F3F4F6] placeholder-[#475569] outline-none transition-colors focus:border-[#10B981]"
+                    className="mt-1.5 w-full resize-none rounded-xl border border-[#CBD5E1] bg-[#F8FAFC] px-4 py-2.5 text-sm text-[#0F172A] placeholder-[#94A3B8] outline-none transition-colors focus:border-[#2563EB] focus:bg-white"
                   />
                 </div>
 
                 <button
                   type="submit"
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#10B981] px-5 py-3 text-sm font-bold text-[#04140E] transition-all duration-200 hover:bg-[#34D399]"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#2563EB] px-5 py-3 text-sm font-bold text-white shadow-sm transition-all duration-200 hover:bg-[#1D4ED8]"
                 >
                   <Send className="h-4 w-4" />
                   <span>Open in Email Client</span>

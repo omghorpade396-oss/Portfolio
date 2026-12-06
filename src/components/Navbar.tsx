@@ -15,7 +15,7 @@ export const Navbar: React.FC = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[#1F2737] bg-[#090B10]/85 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-[#E2E8F0] bg-white/85 backdrop-blur-md">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
         {/* Brand Identity */}
         <Link
@@ -23,15 +23,15 @@ export const Navbar: React.FC = () => {
           className="group flex items-center gap-3 focus:outline-none"
           onClick={() => setMobileOpen(false)}
         >
-          <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#10B981]/40 bg-[#11151E] font-mono text-xs font-bold tracking-tight text-[#10B981] transition-transform duration-200 group-hover:-translate-y-0.5">
+          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#0F172A] font-mono text-xs font-bold tracking-tight text-white shadow-xs transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:bg-[#2563EB]">
             {PERSONAL_INFO.initials}
           </div>
           <div className="flex flex-col">
-            <span className="text-sm font-bold tracking-tight text-[#F3F4F6]">
+            <span className="text-sm font-bold tracking-tight text-[#0F172A]">
               {PERSONAL_INFO.shortName}
             </span>
-            <span className="flex items-center gap-1 font-mono text-[11px] text-[#94A3B8]">
-              <Terminal className="h-3 w-3 text-[#10B981]" />
+            <span className="flex items-center gap-1 font-mono text-[11px] text-[#64748B]">
+              <Terminal className="h-3 w-3 text-[#2563EB]" />
               <span>CSBS &bull; TKIET</span>
             </span>
           </div>
@@ -47,8 +47,8 @@ export const Navbar: React.FC = () => {
               className={({ isActive }) =>
                 `rounded-lg px-3 py-2 font-mono text-xs font-medium transition-colors duration-200 ${
                   isActive
-                    ? 'border border-[#10B981]/40 bg-[#10B981]/15 text-[#10B981]'
-                    : 'text-[#94A3B8] hover:bg-[#11151E] hover:text-[#F3F4F6]'
+                    ? 'bg-[#2563EB] text-white shadow-xs'
+                    : 'text-[#475569] hover:bg-[#EFF6FF] hover:text-[#2563EB]'
                 }`
               }
             >
@@ -61,7 +61,7 @@ export const Navbar: React.FC = () => {
         <div className="hidden items-center gap-3 md:flex">
           <Link
             to="/resume"
-            className="inline-flex items-center gap-1.5 rounded-lg border border-[#1F2737] bg-[#11151E] px-3.5 py-2 font-mono text-xs font-semibold text-[#F3F4F6] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#10B981] hover:text-[#10B981]"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[#CBD5E1] bg-white px-3.5 py-2 font-mono text-xs font-semibold text-[#0F172A] shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#2563EB] hover:text-[#2563EB]"
           >
             <FileText className="h-3.5 w-3.5" />
             <span>Resume.pdf</span>
@@ -73,7 +73,7 @@ export const Navbar: React.FC = () => {
         <button
           type="button"
           onClick={() => setMobileOpen((prev) => !prev)}
-          className="inline-flex items-center justify-center rounded-lg border border-[#1F2737] bg-[#11151E] p-2 text-[#F3F4F6] transition-colors hover:border-[#10B981] md:hidden"
+          className="inline-flex items-center justify-center rounded-lg border border-[#E2E8F0] bg-white p-2 text-[#0F172A] transition-colors hover:border-[#2563EB] md:hidden"
           aria-label="Toggle navigation menu"
           aria-expanded={mobileOpen}
         >
@@ -83,7 +83,7 @@ export const Navbar: React.FC = () => {
 
       {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="border-t border-[#1F2737] bg-[#090B10] px-4 py-4 md:hidden">
+        <div className="border-t border-[#E2E8F0] bg-white px-4 py-4 md:hidden">
           <nav className="flex flex-col gap-1.5" aria-label="Mobile Navigation">
             {NAV_ITEMS.map((item) => (
               <NavLink
@@ -94,8 +94,8 @@ export const Navbar: React.FC = () => {
                 className={({ isActive }) =>
                   `rounded-lg px-3.5 py-2.5 font-mono text-xs font-medium transition-colors ${
                     isActive
-                      ? 'border border-[#10B981]/40 bg-[#10B981]/15 text-[#10B981]'
-                      : 'text-[#94A3B8] hover:bg-[#11151E] hover:text-[#F3F4F6]'
+                      ? 'bg-[#2563EB] text-white'
+                      : 'text-[#475569] hover:bg-[#EFF6FF] hover:text-[#2563EB]'
                   }`
                 }
               >
