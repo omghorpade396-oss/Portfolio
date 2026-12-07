@@ -1,7 +1,20 @@
 import React, { useState, useEffect } from 'react';
-import { Award, Maximize2, X, FileImage, CheckCircle2 } from 'lucide-react';
+import {
+  Award,
+  Maximize2,
+  X,
+  FileImage,
+  CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
+  Layers,
+  Cpu,
+  Music,
+} from 'lucide-react';
 import { CERTIFICATES, type CertificateItem } from '../data/portfolioData';
 import { Tilt3DCard } from './Tilt3DCard';
+
+type FilterType = 'all' | 'iedc' | 'music';
 
 interface CertificateCardProps {
   cert: CertificateItem;
@@ -13,7 +26,7 @@ const CertificateCard: React.FC<CertificateCardProps> = ({ cert, onSelect }) => 
 
   return (
     <Tilt3DCard
-      className="rounded-2xl border border-[#E2E8F0] bg-white shadow-xs transition-all duration-300 hover:border-[#2563EB]/40 hover:shadow-md dark:border-[#1F2737] dark:bg-[#11151E] dark:hover:border-[#F59E0B]/50"
+      className="rounded-2xl border border-[#E2E8F0] bg-white shadow-xs transition-all duration-300 hover:border-[#2563EB]/40 hover:shadow-lg dark:border-[#1F2737] dark:bg-[#11151E] dark:hover:border-[#F59E0B]/50"
       glowColor="rgba(37, 99, 235, 0.1)"
     >
       <article
@@ -27,7 +40,7 @@ const CertificateCard: React.FC<CertificateCardProps> = ({ cert, onSelect }) => 
         tabIndex={0}
         role="button"
         aria-label={`View certificate: ${cert.title}`}
-        className="group flex cursor-pointer flex-col focus:outline-none"
+        className="group flex h-full cursor-pointer flex-col focus:outline-none"
       >
         {/* Certificate Visual Frame */}
         <div className="relative aspect-[16/11] w-full overflow-hidden border-b border-[#E2E8F0] bg-[#F8FAFC] dark:border-[#1F2737] dark:bg-[#0B0E15]">
@@ -74,8 +87,13 @@ const CertificateCard: React.FC<CertificateCardProps> = ({ cert, onSelect }) => 
             </div>
           )}
 
+          {/* Top Floating Highlight Badge */}
+          <div className="absolute left-3 top-3 z-10 rounded-lg border border-white/60 bg-white/90 px-2.5 py-1 font-mono text-[10px] font-bold text-[#0F172A] shadow-xs backdrop-blur-md dark:border-[#1F2737] dark:bg-[#090B10]/85 dark:text-[#F59E0B]">
+            {cert.badge}
+          </div>
+
           {/* Hover Overlay */}
-          <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-[#0F172A]/0 transition-colors duration-300 group-hover:bg-[#0F172A]/15 dark:group-hover:bg-[#090B10]/45">
+          <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-[#0F172A]/0 transition-colors duration-300 group-hover:bg-[#0F172A]/20 dark:group-hover:bg-[#090B10]/45">
             <span className="inline-flex translate-y-2 items-center gap-1.5 rounded-full border border-[#E2E8F0] bg-white/95 px-3.5 py-1.5 text-xs font-semibold text-[#0F172A] opacity-0 shadow-md transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100 dark:border-[#F59E0B]/40 dark:bg-[#11151E]/95 dark:text-[#F3F4F6]">
               <Maximize2 className="h-3.5 w-3.5 text-[#2563EB] dark:text-[#F59E0B]" />
               Inspect Certificate
@@ -92,13 +110,15 @@ const CertificateCard: React.FC<CertificateCardProps> = ({ cert, onSelect }) => 
               </span>
               <span className="inline-flex items-center gap-1 text-[11px] font-medium text-[#059669] dark:text-[#10B981]">
                 <CheckCircle2 className="h-3.5 w-3.5" />
-                Verified
+                {cert.year}
               </span>
             </div>
             <h3 className="mt-1.5 text-base font-bold text-[#0F172A] transition-colors group-hover:text-[#2563EB] dark:text-[#F3F4F6] dark:group-hover:text-[#F59E0B]">
               {cert.title}
             </h3>
-            <p className="mt-1 text-xs font-medium text-[#64748B] dark:text-[#94A3B8]">{cert.issuer}</p>
+            <p className="mt-1 text-xs font-medium text-[#64748B] dark:text-[#94A3B8]">
+              {cert.issuer}
+            </p>
             <p className="mt-2.5 text-sm leading-relaxed text-[#475569] dark:text-[#94A3B8]">
               {cert.description}
             </p>
@@ -110,34 +130,88 @@ const CertificateCard: React.FC<CertificateCardProps> = ({ cert, onSelect }) => 
 };
 
 export const CertificateGallery: React.FC = () => {
-  const [selected, setSelected] = useState<CertificateItem | null>(null);
+  const [filter, setFilter] = useState<FilterType>('all');
+  const [selectedIdx, setSelectedIdx] = useState<number | null>(null);
   const [modalImgFailed, setModalImgFailed] = useState(false);
+
+  const visibleCerts =
+    filter === 'all'
+      ? CERTIFICATES
+      : CERTIFICATES.filter((c) => c.filterGroup === filter);
+
+  const selected = selectedIdx !== null ? visibleCerts[selectedIdx] ?? null : null;
 
   useEffect(() => {
     setModalImgFailed(false);
-  }, [selected]);
+  }, [selectedIdx, filter]);
 
   useEffect(() => {
     const handleKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setSelected(null);
+      if (selectedIdx === null) return;
+      if (e.key === 'Escape') setSelectedIdx(null);
+      if (e.key === 'ArrowRight') {
+        setSelectedIdx((prev) =>
+          prev === null ? null : (prev + 1) % visibleCerts.length
+        );
+      }
+      if (e.key === 'ArrowLeft') {
+        setSelectedIdx((prev) =>
+          prev === null
+            ? null
+            : (prev - 1 + visibleCerts.length) % visibleCerts.length
+        );
+      }
     };
     window.addEventListener('keydown', handleKey);
     return () => window.removeEventListener('keydown', handleKey);
-  }, []);
+  }, [selectedIdx, visibleCerts.length]);
 
   return (
     <>
+      {/* Filter Pills */}
+      <div className="mb-6 flex flex-wrap gap-2">
+        {[
+          { key: 'all' as FilterType, label: 'All Certificates', Icon: Layers },
+          { key: 'iedc' as FilterType, label: 'IEDC & IIT Bombay', Icon: Cpu },
+          { key: 'music' as FilterType, label: 'Shastriya Sangit', Icon: Music },
+        ].map(({ key, label, Icon }) => {
+          const active = filter === key;
+          return (
+            <button
+              key={key}
+              type="button"
+              onClick={() => {
+                setFilter(key);
+                setSelectedIdx(null);
+              }}
+              className={`inline-flex items-center gap-2 rounded-xl border px-4 py-2 font-mono text-xs font-semibold transition-all duration-200 ${
+                active
+                  ? 'border-[#2563EB] bg-[#2563EB] text-white shadow-sm dark:border-[#F59E0B] dark:bg-[#F59E0B] dark:text-[#090B10]'
+                  : 'border-[#E2E8F0] bg-white text-[#475569] hover:border-[#2563EB] hover:text-[#2563EB] dark:border-[#1F2737] dark:bg-[#11151E] dark:text-[#94A3B8] dark:hover:border-[#F59E0B] dark:hover:text-[#F59E0B]'
+              }`}
+            >
+              <Icon className="h-3.5 w-3.5" />
+              <span>{label}</span>
+            </button>
+          );
+        })}
+      </div>
+
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-        {CERTIFICATES.map((cert) => (
-          <CertificateCard key={cert.id} cert={cert} onSelect={setSelected} />
+        {visibleCerts.map((cert, idx) => (
+          <CertificateCard
+            key={cert.id}
+            cert={cert}
+            onSelect={() => setSelectedIdx(idx)}
+          />
         ))}
       </div>
 
-      {/* Lightbox Modal */}
-      {selected && (
+      {/* Lightbox Modal with Prev/Next */}
+      {selected && selectedIdx !== null && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#0F172A]/60 p-4 backdrop-blur-xs dark:bg-[#05070A]/85"
-          onClick={() => setSelected(null)}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#0F172A]/70 p-4 backdrop-blur-xs dark:bg-[#05070A]/85"
+          onClick={() => setSelectedIdx(null)}
           role="dialog"
           aria-modal="true"
           aria-label={selected.title}
@@ -151,16 +225,42 @@ export const CertificateGallery: React.FC = () => {
                 <p className="font-mono text-[11px] uppercase tracking-wider text-[#2563EB] dark:text-[#F59E0B]">
                   {selected.category} &bull; {selected.year}
                 </p>
-                <h3 className="text-lg font-bold text-[#0F172A] dark:text-[#F3F4F6]">{selected.title}</h3>
+                <h3 className="text-lg font-bold text-[#0F172A] dark:text-[#F3F4F6]">
+                  {selected.title}
+                </h3>
               </div>
-              <button
-                type="button"
-                onClick={() => setSelected(null)}
-                className="rounded-lg border border-[#E2E8F0] bg-white p-2 text-[#64748B] transition-colors hover:border-[#2563EB] hover:text-[#0F172A] dark:border-[#1F2737] dark:bg-[#090B10] dark:text-[#94A3B8] dark:hover:border-[#F59E0B] dark:hover:text-white"
-                aria-label="Close certificate preview"
-              >
-                <X className="h-4 w-4" />
-              </button>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() =>
+                    setSelectedIdx(
+                      (selectedIdx - 1 + visibleCerts.length) % visibleCerts.length
+                    )
+                  }
+                  className="rounded-lg border border-[#E2E8F0] bg-white p-2 text-[#64748B] transition-colors hover:border-[#2563EB] hover:text-[#0F172A] dark:border-[#1F2737] dark:bg-[#090B10] dark:text-[#94A3B8] dark:hover:border-[#F59E0B] dark:hover:text-white"
+                  aria-label="Previous certificate"
+                >
+                  <ChevronLeft className="h-4 w-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() =>
+                    setSelectedIdx((selectedIdx + 1) % visibleCerts.length)
+                  }
+                  className="rounded-lg border border-[#E2E8F0] bg-white p-2 text-[#64748B] transition-colors hover:border-[#2563EB] hover:text-[#0F172A] dark:border-[#1F2737] dark:bg-[#090B10] dark:text-[#94A3B8] dark:hover:border-[#F59E0B] dark:hover:text-white"
+                  aria-label="Next certificate"
+                >
+                  <ChevronRight className="h-4 w-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setSelectedIdx(null)}
+                  className="rounded-lg border border-[#E2E8F0] bg-white p-2 text-[#64748B] transition-colors hover:border-[#2563EB] hover:text-[#0F172A] dark:border-[#1F2737] dark:bg-[#090B10] dark:text-[#94A3B8] dark:hover:border-[#F59E0B] dark:hover:text-white"
+                  aria-label="Close certificate preview"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
             </div>
 
             <div className="p-5">
@@ -189,9 +289,14 @@ export const CertificateGallery: React.FC = () => {
                   </div>
                 )}
               </div>
-              <p className="mt-4 text-sm leading-relaxed text-[#475569] dark:text-[#94A3B8]">
-                {selected.description}
-              </p>
+              <div className="mt-4 flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
+                <p className="text-sm leading-relaxed text-[#475569] dark:text-[#94A3B8]">
+                  {selected.description}
+                </p>
+                <span className="shrink-0 font-mono text-xs font-semibold text-[#2563EB] dark:text-[#F59E0B]">
+                  {selectedIdx + 1} / {visibleCerts.length}
+                </span>
+              </div>
             </div>
           </div>
         </div>

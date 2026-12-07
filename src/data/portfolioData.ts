@@ -266,6 +266,8 @@ export interface CertificateItem {
   title: string;
   issuer: string;
   category: string;
+  filterGroup: 'iedc' | 'music';
+  badge: string;
   year: string;
   imagePath: string;
   filename: string;
@@ -275,46 +277,54 @@ export interface CertificateItem {
 export const CERTIFICATES: CertificateItem[] = [
   {
     id: 'cert-illuminate',
-    title: 'Illuminate by IIT Bombay',
-    issuer: 'IEDC TKIET × E-Cell IIT Bombay',
+    title: 'Illuminate Entrepreneurship Bootcamp',
+    issuer: 'E-Cell, IIT Bombay × IEDC TKIET',
     category: 'Innovation & Entrepreneurship',
-    year: 'IEDC Event',
+    filterGroup: 'iedc',
+    badge: 'IIT Bombay E-Cell',
+    year: 'Bootcamp',
     imagePath: '/certificates/illuminate-iit-bombay.jpg',
     filename: 'public/certificates/illuminate-iit-bombay.jpg',
     description:
-      'Certificate of completion for the Illuminate entrepreneurship workshop hosted at TKIET in collaboration with E-Cell IIT Bombay.',
+      'Certificate of Appreciation for successfully completing the Illuminate Entrepreneurship Bootcamp in association with E-Cell, IIT Bombay.',
   },
   {
     id: 'cert-diwali',
     title: 'Diwali Challenge 2026',
     issuer: 'IEDC TKIET Warananagar',
-    category: 'Innovation Challenge',
+    category: 'Innovation & Creativity',
+    filterGroup: 'iedc',
+    badge: 'IEDC TKIET',
     year: '2026',
     imagePath: '/certificates/iedc-diwali-challenge-2026.jpg',
     filename: 'public/certificates/iedc-diwali-challenge-2026.jpg',
     description:
-      'Certificate awarded for completing the IEDC Diwali Challenge 2026 at Tatyasaheb Kore Institute of Engineering and Technology.',
+      'Certificate of Appreciation for participating in the Diwali Challenge 2026 organized by IEDC TKIET celebrating culture, creativity, and community.',
   },
   {
     id: 'cert-sangit-1',
-    title: 'Shastriya Sangit — Praveshika Certificate I',
-    issuer: 'Classical Music Examination Board',
-    category: 'Classical Arts',
-    year: 'Praveshika',
+    title: 'Shastriya Sangit — Praveshika Pratham',
+    issuer: 'Akhil Bharatiya Gandharva Mahavidyalaya Mandal, Mumbai',
+    category: 'Classical Arts (Vocal)',
+    filterGroup: 'music',
+    badge: '61/75 • Distinction',
+    year: 'Nov 2024',
     imagePath: '/certificates/shastriya-sangit-praveshika-1.jpg',
     filename: 'public/certificates/shastriya-sangit-praveshika-1.jpg',
     description:
-      'Official certification for Praveshika examination in Shastriya Sangit (Indian Classical Music).',
+      'Official Result Card for Praveshika Pratham (Vocal) at Sriram Sangeet Vidyalaya, Baramati — scored 61/75 marks with Distinction grade.',
   },
   {
     id: 'cert-sangit-2',
     title: 'Shastriya Sangit — Praveshika Certificate II',
-    issuer: 'Classical Music Examination Board',
-    category: 'Classical Arts',
-    year: 'Praveshika',
+    issuer: 'Akhil Bharatiya Gandharva Mahavidyalaya Mandal, Mumbai',
+    category: 'Classical Arts (Vocal)',
+    filterGroup: 'music',
+    badge: 'Praveshika Level',
+    year: 'Certified',
     imagePath: '/certificates/shastriya-sangit-praveshika-2.jpg',
     filename: 'public/certificates/shastriya-sangit-praveshika-2.jpg',
     description:
-      'Official certification for advanced Praveshika examination level in Shastriya Sangit (3 exams completed).',
+      'Official certification for Praveshika examination in Shastriya Sangit (3 exams completed).',
   },
 ];
